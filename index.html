@@ -1,54 +1,673 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BORN 4 MAKE - Key Generator</title>
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts fallback for iOS-style geometric typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base iOS-style geometric font stack */
+        :root {
+            --g-blue: #4285F4;
+            --g-red: #EA4335;
+            --g-yellow: #FBBC05;
+            --g-green: #34A853;
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafd;
+            color: #1f1f1f;
+            overflow-x: hidden;
+        }
+
+        /* Slim animated Google 4-color top gradient bar */
+        .top-accent-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            z-index: 50;
+            overflow: hidden;
+            background: linear-gradient(90deg, var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green), var(--g-blue));
+            background-size: 200% 100%;
+            animation: barSlide 3s linear infinite;
+            will-change: transform, background-position;
+        }
+
+        @keyframes barSlide {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* GPU-accelerated 120fps Ambient Mesh Background */
+        .mesh-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: #f4f7fc;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(72px);
+            opacity: 0.42;
+            will-change: transform;
+        }
+
+        .orb-blue {
+            width: 55vw;
+            height: 55vw;
+            max-width: 520px;
+            max-height: 520px;
+            background: var(--g-blue);
+            top: -15%;
+            left: -12%;
+            animation: floatA 11s ease-in-out infinite alternate;
+        }
+
+        .orb-red {
+            width: 50vw;
+            height: 50vw;
+            max-width: 460px;
+            max-height: 460px;
+            background: var(--g-red);
+            top: -10%;
+            right: -12%;
+            animation: floatB 13s ease-in-out infinite alternate;
+        }
+
+        .orb-yellow {
+            width: 48vw;
+            height: 48vw;
+            max-width: 440px;
+            max-height: 440px;
+            background: var(--g-yellow);
+            bottom: -18%;
+            left: -8%;
+            animation: floatB 12s ease-in-out infinite alternate-reverse;
+        }
+
+        .orb-green {
+            width: 52vw;
+            height: 52vw;
+            max-width: 480px;
+            max-height: 480px;
+            background: var(--g-green);
+            bottom: -14%;
+            right: -10%;
+            animation: floatA 10s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatA {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(42px, 28px, 0) scale(1.12); }
+        }
+
+        @keyframes floatB {
+            0% { transform: translate3d(0, 0, 0) scale(1.05); }
+            100% { transform: translate3d(-38px, 34px, 0) scale(0.95); }
+        }
+
+        /* Glassmorphic Main Card with Spring Entrance */
+        .main-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 24px 60px rgba(31, 31, 31, 0.08),
+                0 4px 16px rgba(66, 133, 244, 0.08);
+            animation: cardPop 0.7s var(--spring) both;
+            will-change: transform, opacity;
+        }
+
+        @keyframes cardPop {
+            0% { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.92); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        /* Ultra-bold Google 4-color gradient shimmer heading */
+        .brand-heading {
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            background: linear-gradient(90deg, var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green), var(--g-blue));
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShimmer 3.8s linear infinite;
+            will-change: background-position;
+        }
+
+        @keyframes gradientShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 250% 50%; }
+        }
+
+        /* Animated bouncing emojis */
+        .emoji-bounce-left {
+            display: inline-block;
+            animation: bounceLeft 1.6s var(--spring) infinite;
+            will-change: transform;
+        }
+
+        .emoji-bounce-right {
+            display: inline-block;
+            animation: bounceRight 1.6s var(--spring) infinite 0.25s;
+            will-change: transform;
+        }
+
+        .emoji-wiggle {
+            display: inline-block;
+            animation: wiggle 2.2s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes bounceLeft {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+            35% { transform: translate3d(0, -6px, 0) rotate(-14deg) scale(1.18); }
+            60% { transform: translate3d(0, 0, 0) rotate(6deg) scale(0.96); }
+        }
+
+        @keyframes bounceRight {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+            35% { transform: translate3d(0, -6px, 0) rotate(14deg) scale(1.18); }
+            60% { transform: translate3d(0, 0, 0) rotate(-6deg) scale(0.96); }
+        }
+
+        @keyframes wiggle {
+            0%, 80%, 100% { transform: rotate(0deg) scale(1); }
+            85% { transform: rotate(-16deg) scale(1.15); }
+            90% { transform: rotate(14deg) scale(1.15); }
+            95% { transform: rotate(-8deg) scale(1.05); }
+        }
+
+        /* Glassmorphic Key Box with Shifting 4-Color Google Border Glow */
+        .key-glow-wrapper {
+            position: relative;
+            padding: 2.5px;
+            border-radius: 22px;
+            background: linear-gradient(120deg, var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green), var(--g-blue));
+            background-size: 300% 300%;
+            animation: borderShift 4s linear infinite;
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.16);
+            will-change: background-position;
+        }
+
+        @keyframes borderShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .key-inner {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 19.5px;
+        }
+
+        /* Full-width tactile Copy Key pill button with continuous shimmer sweep */
+        .copy-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a73e8 0%, #4285F4 55%, #1967d2 100%);
+            color: #ffffff;
+            border-radius: 9999px;
+            box-shadow:
+                0 10px 26px rgba(26, 115, 232, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: transform 0.25s var(--spring), box-shadow 0.25s var(--smooth);
+            will-change: transform;
+        }
+
+        .copy-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            transform: skewX(-22deg);
+            animation: shimmerSweep 2.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmerSweep {
+            0% { transform: translateX(0) skewX(-22deg); }
+            60%, 100% { transform: translateX(420%) skewX(-22deg); }
+        }
+
+        .copy-btn:hover {
+            transform: translate3d(0, -2px, 0) scale(1.015);
+            box-shadow:
+                0 14px 32px rgba(26, 115, 232, 0.44),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .copy-btn:active {
+            transform: translate3d(0, 1px, 0) scale(0.955);
+            box-shadow: 0 6px 14px rgba(26, 115, 232, 0.3);
+        }
+
+        /* WhatsApp Channel link button */
+        .whatsapp-btn {
+            background: rgba(37, 211, 102, 0.12);
+            border: 1.5px solid rgba(37, 211, 102, 0.35);
+            color: #0e7c3a;
+            border-radius: 9999px;
+            transition: transform 0.25s var(--spring), background-color 0.2s ease, box-shadow 0.25s ease;
+            will-change: transform;
+        }
+
+        .whatsapp-btn:hover {
+            background: rgba(37, 211, 102, 0.2);
+            transform: translate3d(0, -2px, 0) scale(1.02);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.22);
+        }
+
+        .whatsapp-btn:active {
+            transform: translate3d(0, 1px, 0) scale(0.96);
+        }
+
+        /* Subtle Status Pill pulse dot */
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .dot-pulse {
+            animation: pulseDot 1.2s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.55; }
+        }
+
+        /* Snackbar Toast */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translate3d(-50%, 90px, 0) scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            background: #202124;
+            color: #ffffff;
+            border-radius: 9999px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.26);
+            transition: transform 0.38s var(--spring), opacity 0.28s var(--smooth);
+            will-change: transform, opacity;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate3d(-50%, 0, 0) scale(1);
+        }
+
+        /* Dark mode adaptation */
+        @media (prefers-color-scheme: dark) {
+            html, body {
+                background-color: #0e1117;
+                color: #f1f5f9;
+            }
+            .mesh-bg {
+                background: #0e1117;
+            }
+            .orb {
+                opacity: 0.28;
+            }
+            .main-card {
+                background: rgba(24, 28, 38, 0.82);
+                border-color: rgba(255, 255, 255, 0.12);
+                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+            }
+            .key-inner {
+                background: rgba(15, 19, 28, 0.94);
+            }
+            .whatsapp-btn {
+                background: rgba(37, 211, 102, 0.14);
+                border-color: rgba(37, 211, 102, 0.4);
+                color: #4ade80;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 min-h-screen">
+
+    <!-- Animated Google 4-color top accent bar -->
+    <div class="top-accent-bar" aria-hidden="true"></div>
+
+    <!-- GPU-accelerated 120fps Google 4-color ambient mesh background -->
+    <div class="mesh-bg" aria-hidden="true">
+        <div class="orb orb-blue"></div>
+        <div class="orb orb-red"></div>
+        <div class="orb orb-yellow"></div>
+        <div class="orb orb-green"></div>
+    </div>
+
+    <!-- Main Centered Card -->
+    <main class="main-card w-full max-w-md rounded-[32px] p-7 sm:p-9 text-center">
+
+        <!-- Google 4-dot mini indicator -->
+        <div class="flex items-center justify-center gap-2 mb-5" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#4285F4]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#EA4335]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FBBC05]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#34A853]"></span>
+        </div>
+
+        <!-- Ultra-bold Heading -->
+        <h1 class="brand-heading text-3xl sm:text-4xl tracking-tight mb-2">
+            BORN 4 MAKE
+        </h1>
+
+        <!-- Subtitle flanked by bouncing animated emojis -->
+        <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400 flex items-center justify-center gap-2.5 mb-8">
+            <span class="emoji-bounce-left text-base" aria-hidden="true">🔑</span>
+            <span>KEY GENERATOR</span>
+            <span class="emoji-bounce-right text-base" aria-hidden="true">⚡</span>
+        </p>
+
+        <!-- Key Display Box with shifting 4-color Google border glow -->
+        <div class="key-glow-wrapper mb-4">
+            <div class="key-inner px-4 py-6 flex items-center justify-center">
+                <span
+                    id="keyDisplay"
+                    class="text-2xl sm:text-[1.7rem] font-extrabold tracking-[0.06em] select-all text-slate-900 dark:text-white break-all"
+                >
+                    B4M-Loading..
+                </span>
+            </div>
+        </div>
+
+        <!-- Subtle Firebase Status Indicator Pill -->
+        <div class="flex justify-center mb-7">
+            <div
+                id="statusPill"
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800/80 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80"
+                role="status"
+                aria-live="polite"
+            >
+                <span id="statusDot" class="status-dot bg-[#4285F4] dot-pulse"></span>
+                <span id="statusText">Saving to Firebase...</span>
+            </div>
+        </div>
+
+        <!-- Full-width Tactile Copy Key Pill Button -->
+        <button
+            id="copyBtn"
+            type="button"
+            class="copy-btn w-full py-4 px-6 font-bold text-base sm:text-lg tracking-tight flex items-center justify-center gap-2.5 cursor-pointer mb-5"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Key</span>
+        </button>
+
+        <!-- Bottom WhatsApp Channel Link Button -->
+        <a
+            href="https://whatsapp.com/channel/0029Vb9WtQK1dAw22YW5wE2j"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-btn w-full py-3.5 px-5 inline-flex items-center justify-center gap-2.5 font-bold text-sm sm:text-base no-underline"
+        >
+            <!-- Official WhatsApp SVG Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-[#25D366] flex-shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.352.615 4.648 1.784 6.672L2.667 29.333l6.824-1.789a13.283 13.283 0 0 0 6.513 1.693c7.364 0 13.333-5.973 13.333-13.333 0-7.364-5.969-13.237-13.333-13.237zm0 24.337a11.08 11.08 0 0 1-5.649-1.547l-.405-.24-4.048 1.061 1.08-3.947-.264-.42a11.09 11.09 0 0 1-1.701-5.907c0-6.125 4.984-11.109 11.109-11.109 6.125 0 11.109 4.984 11.109 11.109 0 6.124-5.104 11.001-11.231 11.001zm6.093-8.321c-.333-.167-1.976-.975-2.283-1.087-.307-.111-.529-.167-.752.167-.223.333-.863 1.087-1.059 1.31-.195.223-.391.251-.724.084-.333-.167-1.408-.519-2.681-1.655-.991-.884-1.66-1.976-1.855-2.309-.195-.333-.021-.513.146-.68.151-.149.333-.391.501-.585.167-.195.223-.333.333-.556.112-.223.056-.417-.028-.585-.084-.167-.752-1.812-1.031-2.481-.271-.651-.547-.563-.752-.573-.195-.01-.417-.012-.64-.012-.223 0-.585.084-.892.417-.307.333-1.171 1.144-1.171 2.789 0 1.645 1.199 3.235 1.367 3.457.167.223 2.359 3.601 5.715 5.049.799.345 1.421.551 1.908.705.801.255 1.531.219 2.108.133.643-.096 1.976-.808 2.255-1.588.279-.78.279-1.448.195-1.588-.084-.139-.307-.223-.64-.389z"/>
+            </svg>
+            <span>Join WhatsApp Channel</span>
+            <span class="emoji-wiggle text-base" aria-hidden="true">💬</span>
+        </a>
+    </main>
+
+    <!-- Snackbar Toast Notification -->
+    <div id="toast" class="toast px-5 py-3 text-sm font-bold flex items-center gap-2" role="alert" aria-live="assertive">
+        <span>Key Copied! ✨</span>
+    </div>
+
     <script>
         // ============================================================
         // FIREBASE & REDIRECT CONFIGURATION (EDIT THESE VALUES)
         // ============================================================
-        const FIREBASE_DB_URL = "https://example.firebasedatabase.app"; // <-- Your Firebase base URL
-        const REDIRECT_ON_REFRESH_URL = "https://googleuikey.vercel.app/"; // <-- Page to open on refresh
-        const DEFAULT_NOTES = "Telegram: DemonicModz";
-        const DEFAULT_DURATION_HOURS = 12; // expiresAt = startedAt + 12 hours
+        const FIREBASE_DB_URL = "https://bypassauthrule-default-rtdb.asia-southeast1.firebasedatabase.app";
+        const DEFAULT_NOTES = "THE CREATOR: B4M";
+        const DEFAULT_DURATION_HOURS = 12;
         const DEFAULT_DEVICE_LIMIT = 1;
+        const REDIRECT_URL = "https://googleuikey.vercel.app/";
         // ============================================================
 
-        // Detect page refresh (modern Navigation Timing API + legacy fallback)
-        const navEntries = window.performance && performance.getEntriesByType
-            ? performance.getEntriesByType('navigation')
-            : [];
-        const isPageReload = (navEntries.length > 0 && navEntries[0].type === 'reload')
-            || (window.performance && performance.navigation && performance.navigation.type === 1);
+        const CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        let currentKey = "";
+        let toastTimer = null;
 
-        if (isPageReload) {
-            // Immediately replace history entry so user cannot go back to the previous page
-            window.location.replace(REDIRECT_ON_REFRESH_URL);
+        /**
+         * Safely handles reload redirect and back-button prevention.
+         * Only redirects on reload when running as a top-level window (never inside iframes/previews).
+         */
+        function handleSafeNavigation() {
+            let isTopWindow = false;
+            try {
+                isTopWindow = (window.self === window.top);
+            } catch (e) {
+                isTopWindow = false;
+            }
+
+            try {
+                const navEntries = (window.performance && typeof performance.getEntriesByType === "function")
+                    ? performance.getEntriesByType("navigation")
+                    : [];
+                const navType = navEntries.length > 0 ? navEntries[0].type : "";
+
+                if (isTopWindow && navType === "reload") {
+                    window.location.replace(REDIRECT_URL);
+                    return true;
+                }
+            } catch (e) {
+                // Ignore navigation timing errors gracefully
+            }
+
+            try {
+                if (window.history && typeof window.history.pushState === "function") {
+                    window.history.replaceState(null, document.title, window.location.href);
+                    window.history.pushState(null, document.title, window.location.href);
+                    window.addEventListener("popstate", () => {
+                        try {
+                            window.history.pushState(null, document.title, window.location.href);
+                        } catch (err) {
+                            // Ignore popstate errors
+                        }
+                    });
+                }
+            } catch (e) {
+                // Ignore history restrictions in sandboxed environments
+            }
+
+            return false;
         }
 
-        // Prevent navigating back to the previous page using the browser Back button
-        history.replaceState(null, document.title, window.location.href);
-        history.pushState(null, document.title, window.location.href);
-        window.addEventListener('popstate', () => {
-            history.pushState(null, document.title, window.location.href);
-        });
+        /**
+         * Generates a single alphanumeric key in format `B4M-xxxxxxxxx` (9 random chars).
+         */
+        function generateKey() {
+            let randomPart = "";
+            if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+                const values = new Uint32Array(9);
+                window.crypto.getRandomValues(values);
+                for (let i = 0; i < 9; i++) {
+                    randomPart += CHARSET[values[i] % CHARSET.length];
+                }
+            } else {
+                for (let i = 0; i < 9; i++) {
+                    randomPart += CHARSET[Math.floor(Math.random() * CHARSET.length)];
+                }
+            }
+            return `B4M-${randomPart}`;
+        }
 
-        const CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-<!-- ... existing code ... -->
+        /**
+         * Updates the subtle status pill UI below the key display box.
+         */
+        function setStatus(state, message) {
+            const dot = document.getElementById("statusDot");
+            const text = document.getElementById("statusText");
+            const pill = document.getElementById("statusPill");
+            if (!dot || !text || !pill) return;
+
+            text.textContent = message;
+            dot.classList.remove("dot-pulse", "bg-[#4285F4]", "bg-[#34A853]", "bg-[#EA4335]");
+
+            if (state === "saving") {
+                dot.classList.add("bg-[#4285F4]", "dot-pulse");
+            } else if (state === "saved") {
+                dot.classList.add("bg-[#34A853]");
+            } else {
+                dot.classList.add("bg-[#EA4335]");
+            }
+        }
+
+        /**
+         * Saves the generated key to Firebase Realtime Database using HTTP PUT.
+         */
+        async function saveKeyToFirebase(key) {
+            const cleanUrl = (FIREBASE_DB_URL || "").trim().replace(/\/+$/, "");
+            if (!cleanUrl || !cleanUrl.startsWith("http")) {
+                setStatus("error", "Save failed (check DB URL/rules)");
+                return;
+            }
+
+            setStatus("saving", "Saving to Firebase...");
+            const now = Date.now();
             const payload = {
                 activated: true,
                 createdAt: now,
                 deviceLimit: DEFAULT_DEVICE_LIMIT,
                 devices: {},
                 duration: { hours: DEFAULT_DURATION_HOURS },
-                expiresAt: now + (DEFAULT_DURATION_HOURS * 60 * 60 * 1000),
+                expiresAt: now + DEFAULT_DURATION_HOURS * 60 * 60 * 1000,
                 notes: DEFAULT_NOTES,
                 startedAt: now,
                 status: "active"
             };
-<!-- ... existing code ... -->
-        // Automatically generate a fresh single key on first open & save to Firebase
-        if (!isPageReload) {
-            currentKey = generateKey();
-            keyDisplay.textContent = currentKey;
-            saveKeyToFirebase(currentKey);
+
+            try {
+                const response = await fetch(`${cleanUrl}/keys/${encodeURIComponent(key)}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                setStatus("saved", "Saved to Firebase");
+            } catch (err) {
+                setStatus("error", "Save failed (check DB URL/rules)");
+            }
         }
+
+        /**
+         * Displays the snackbar toast notification.
+         */
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            if (!toast) return;
+            toast.innerHTML = `<span>${message}</span>`;
+            toast.classList.add("show");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2200);
+        }
+
+        /**
+         * Copies text to clipboard using execCommand fallback for reliable iframe support.
+         */
+        function copyKeyToClipboard() {
+            if (!currentKey) return;
+            let copied = false;
+
+            try {
+                const textarea = document.createElement("textarea");
+                textarea.value = currentKey;
+                textarea.setAttribute("readonly", "");
+                textarea.style.position = "fixed";
+                textarea.style.left = "-9999px";
+                textarea.style.top = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                textarea.setSelectionRange(0, textarea.value.length);
+                copied = document.execCommand("copy");
+                document.body.removeChild(textarea);
+            } catch (e) {
+                copied = false;
+            }
+
+            if (copied) {
+                showToast("Key Copied! ✨");
+            } else if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                navigator.clipboard.writeText(currentKey)
+                    .then(() => showToast("Key Copied! ✨"))
+                    .catch(() => showToast("Press & hold key to copy"));
+            } else {
+                showToast("Press & hold key to copy");
+            }
+        }
+
+        // Guarantee immediate UI rendering on DOMContentLoaded
+        document.addEventListener("DOMContentLoaded", () => {
+            const redirecting = handleSafeNavigation();
+
+            const keyDisplay = document.getElementById("keyDisplay");
+            const copyBtn = document.getElementById("copyBtn");
+
+            // Always generate and show the key immediately so the UI is never blank
+            currentKey = generateKey();
+            if (keyDisplay) {
+                keyDisplay.textContent = currentKey;
+            }
+
+            if (copyBtn) {
+                copyBtn.addEventListener("click", copyKeyToClipboard);
+            }
+
+            if (!redirecting) {
+                saveKeyToFirebase(currentKey);
+            }
+        });
     </script>
 </body>
 </html>
